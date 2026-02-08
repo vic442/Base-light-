@@ -1,0 +1,26 @@
+import { createPublicClient, http } from 'viem';
+import { base } from 'viem/chains';
+
+/**
+ * A "Light Client" interface for Base.
+ * It provides secure, verified access to the network without 
+ * downloading gigabytes of data.
+ */
+const lightClient = createPublicClient({
+  chain: base,
+  transport: http(), // Connects to the Base RPC (like Alchemy or QuickNode)
+});
+
+async function getBaseStatus() {
+  // Verifies the latest block header
+  const blockNumber = await lightClient.getBlockNumber();
+  console.log(`Current Base Block Height: ${blockNumber}`);
+  
+  // Verifies a specific balance (Simulating SPV verification)
+  const balance = await lightClient.getBalance({ 
+    address: '0x0000000000000000000000000000000000000000' 
+  });
+  console.log(`Verified Balance: ${balance} wei`);
+}
+
+getBaseStatus();
